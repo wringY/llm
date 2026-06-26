@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --card: #1a1a24;
+  --elevated: #22223a;
+  --border: #2a2a3a;
+  --border-light: #3a3a50;
+  --primary: #6366f1;
+  --secondary: #8b5cf6;
+  --accent: #06b6d4;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --text: #e2e8f0;
+  --text-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* 章节过渡动画 */
+.chapter-enter {
+  animation: chapterEnter 0.35s ease-out;
+}
+@keyframes chapterEnter {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 代码块样式 */
+.code-block {
+  background: #0d0d15;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+/* Token 颜色 */
+.token-0  { background: #4f46e520; border-color: #6366f1; color: #818cf8; }
+.token-1  { background: #7c3aed20; border-color: #8b5cf6; color: #a78bfa; }
+.token-2  { background: #0e749020; border-color: #06b6d4; color: #22d3ee; }
+.token-3  { background: #05966920; border-color: #10b981; color: #34d399; }
+.token-4  { background: #d9770620; border-color: #f59e0b; color: #fbbf24; }
+.token-5  { background: #dc262620; border-color: #ef4444; color: #f87171; }
+.token-6  { background: #c026d320; border-color: #e879f9; color: #f0abfc; }
+.token-7  { background: #0369a120; border-color: #0ea5e9; color: #38bdf8; }
+
+/* 公式样式 */
+.formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #a5b4fc;
+}
+
+/* 渐变边框卡片 */
+.gradient-border {
+  position: relative;
+  background: var(--card);
+  border-radius: 12px;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 1px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 数据流动画 */
+@keyframes dataFlow {
+  0%   { stroke-dashoffset: 100; opacity: 0.3; }
+  50%  { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.3; }
+}
+.data-flow-line {
+  stroke-dasharray: 8 4;
+  animation: dataFlow 2s linear infinite;
+}
+
+/* 脉冲光点 */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 4px currentColor; opacity: 0.7; }
+  50%       { box-shadow: 0 0 12px currentColor, 0 0 24px currentColor; opacity: 1; }
+}
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* 矩阵格子动画 */
+@keyframes matrixHighlight {
+  0%   { background: #6366f110; }
+  50%  { background: #6366f140; }
+  100% { background: #6366f110; }
+}
+.matrix-cell-active {
+  animation: matrixHighlight 1.5s ease-in-out infinite;
+}
+
+/* 加载动画 */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  background: var(--elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--text);
+  pointer-events: none;
+  z-index: 1000;
+  white-space: nowrap;
+}
